@@ -27,6 +27,16 @@ Everything saves in your own browser (localStorage), so each person sees only th
 - **Rules and engine.** Legal moves come from a move generator that matches the standard perft counts on four well-known test positions. The computer uses minimax with alpha-beta pruning and a capture search, scoring positions by material and piece placement.
 - **Gaussian splats.** Each surface is covered in small 2D Gaussians. Every frame, each splat's center and shape are projected through the camera (the shape using the projection's Jacobian, so splats seen at an angle flatten correctly), then the splats are sorted by depth and drawn back to front with alpha blending. That's the same rendering idea as 3D Gaussian Splatting, with the splats built from the drawing instead of fitted to photos.
 
+## How the splats connect to the draw function
+
+In Animator (the CS 61A / CS 194 project), a drawing is a `draw` function that returns a list of paths, and the app animates them as lines. The splat mode is my extension of that idea: it renders the same output a different way instead of drawing something separate.
+
+- **For the chess drawing,** the 3D set is built from the drawing's own code. Every piece in the code is a glyph function (`fn pawn() -> List(Path)`, `fn knight()`, and so on), and the app runs those functions to get each piece's outline. That outline gets spun around its center like a lathe (the knight gets extruded instead, since it isn't round), and the surface gets covered in splats. The board comes from the `square()` glyph the same way. So if you edit a glyph, or sketch a new piece with "Make my own pieces," the 3D piece changes with it.
+- **The game itself still comes from the code.** The position on the 3D board is the `moves` list replayed, the same list the 2D drawing uses, and the shape slider still scrubs through it.
+- **For any other drawing,** splat mode samples the paths that `draw` returns into points, so each line becomes a ribbon of splats, and it keeps the drawing's own timing, so the splats reveal in the same order the lines would.
+
+The rendering part works the same in both cases: each splat is a small 2D Gaussian with its own orientation, projected through the camera, depth-sorted, and blended back to front.
+
 Built with [Gleam](https://gleam.run), [Lustre](https://hexdocs.pm/lustre/), and the HTML canvas.
 
 ## Credits
