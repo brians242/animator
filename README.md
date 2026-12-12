@@ -1,6 +1,6 @@
 # Animator Chess
 
-A playable chess game built into Animator, a project where drawings are made by code, which I did for CS 194 at UC Berkeley (Fall 2026). The board, the pieces, and the whole game are drawn by a `draw` function, and the moves are stored right in that code. There's a computer opponent, you can sketch your own pieces, and a splat mode turns the game into a 3D chess set made of Gaussian splats.
+A playable chess game I built on top of Animator, a UC Berkeley course project where drawings are made by code. The board, the pieces, and the whole game are drawn by a `draw` function, and the moves are stored right in that code. There's a computer opponent, you can sketch your own pieces, and a splat mode turns the game into a 3D chess set made of Gaussian splats.
 
 - **Try it:** [brians242.github.io/animator](https://brians242.github.io/animator/)
 - **Video:** [demo on Google Drive](https://drive.google.com/file/d/1_dftNR4PX6pMLqpDoPW1PicRlVR3AAfG/view)
